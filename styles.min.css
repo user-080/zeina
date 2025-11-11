@@ -1,0 +1,427 @@
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #3498db;
+    --bg-color: #f8f9fa;
+    --text-color: #333;
+    --card-bg: white;
+    --border-color: #ddd;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --urgent-color: #dc3545;
+    --soon-color: #ffc107;
+    --upcoming-color: #28a745;
+    --distant-color: #6c757d;
+    --past-color: #6610f2;
+    --hover-bg: #f1f1f1;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Poppins, sans-serif;
+    background-color: #f8f9fa;
+    background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' viewBox='0 0 400 400' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='400' height='400' fill='%23fff'/%3E%3Cpath d='M0 260 Q160 340 320 260 T400 260' stroke='%23cccccc' stroke-width='6' fill='none'/%3E%3Cpath d='M0 120 Q200 160 400 120' stroke='%23e0e0e0' stroke-width='4' fill='none'/%3E%3Cpath d='M0 60 Q120 100 240 60 T400 60' stroke='%23d1d1d1' stroke-width='4' fill='none'/%3E%3Cpath d='M0 340 Q200 390 400 340' stroke='%23bcbcbc' stroke-width='5' fill='none'/%3E%3Cpath d='M80 0 Q100 120 80 240 Q100 300 200 340' stroke='%23d7d7d7' stroke-width='4' fill='none'/%3E%3Cpath d='M320 0 Q300 120 320 240 Q300 300 200 340' stroke='%23d7d7d7' stroke-width='4' fill='none'/%3E%3C/svg%3E");
+    background-size: 500px 500px;
+    background-repeat: repeat;
+    color: var(--text-color);
+    min-height: 100vh;
+    transition: background-color .3s ease, color .3s ease;
+}
+
+.container,
+.main-container {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    min-height: unset !important;
+    height: auto !important;
+    display: block !important;
+    align-items: unset !important;
+    justify-content: unset !important;
+    padding: 32px 0 32px 0 !important;
+    margin: 0 auto !important;
+    width: 100%;
+    max-width: 900px;
+}
+
+.nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    padding: 10px 0;
+    background-color: var(--bg-color);
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .1);
+}
+
+.nav-btn {
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: Poppins, sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.nav-btn:hover {
+    background-color: #1e2b3c;
+    transform: translateY(-2px);
+}
+
+.nav-btn.active {
+    background-color: #1e2b3c;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, .2);
+}
+
+.exam-table-container {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    padding: 0 10px;
+    background: transparent !important;
+}
+
+.subject-table {
+    margin-bottom: 28px;
+    background: #f8fafb;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(52, 152, 219, .07);
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    transition: box-shadow .3s;
+}
+
+.subject-table caption {
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    color: #fff;
+    padding: 18px 10px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: .5px;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}
+
+.subject-table td,
+.subject-table th {
+    padding: 16px 14px;
+    text-align: left;
+    border-bottom: 1px solid #e7ecef;
+    background: transparent;
+    font-size: 1rem;
+    color: #2c3e50;
+}
+
+.subject-table th {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--primary-color);
+    background: #f1f6fa;
+}
+
+.subject-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.subject-table tbody tr:hover {
+    background: rgba(52, 152, 219, .06) !important;
+}
+
+.exam-name {
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--primary-color);
+}
+
+.exam-date {
+    font-size: 14px;
+    color: var(--accent-color);
+}
+
+.days-left {
+    text-align: right;
+    font-size: 14px;
+    color: #666;
+}
+
+.days-left-value {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+    min-width: 60px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.days-urgent {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.days-soon {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.days-upcoming {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.days-distant {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.days-past {
+    background-color: #6610f2;
+    color: #fff;
+}
+
+.schedule-table {
+    background: #f8fafb;
+    border-radius: 20px;
+    box-shadow: 0 4px 18px rgba(52, 152, 219, .07);
+    width: 100%;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 32px;
+    overflow: hidden;
+    transition: box-shadow .3s;
+    table-layout: auto;
+}
+
+.schedule-table td,
+.schedule-table th {
+    padding: 20px 22px;
+    font-size: 1.06rem;
+    color: #2c3e50;
+    border-bottom: 1px solid #e7ecef;
+    background: transparent;
+    text-align: center;
+    vertical-align: middle;
+    word-break: break-word;
+}
+
+.schedule-table th {
+    font-weight: 700;
+    font-size: 1.12rem;
+    color: var(--primary-color);
+    background: #f1f6fa;
+}
+
+.view {
+    opacity: 0;
+    display: none;
+    transition: opacity .3s ease;
+}
+
+.view.active {
+    opacity: 1;
+    display: block;
+}
+
+/* MOBILE FIXES - THIS IS THE IMPORTANT PART */
+@media (max-width: 768px) {
+    body {
+        padding: 10px 5px;
+        overflow-x: hidden;
+    }
+
+    .container,
+    .main-container {
+        padding: 10px 0 !important;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .nav-buttons {
+        padding: 10px 5px;
+        gap: 8px;
+    }
+
+    .nav-btn {
+        font-size: 14px;
+        padding: 8px 15px;
+    }
+
+    .exam-table-container {
+        padding: 0 5px;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* FIX FOR TABLES */
+    .subject-table,
+    .schedule-table {
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+        table-layout: fixed !important;
+        font-size: 0.75rem;
+        border-radius: 12px;
+        margin-bottom: 20px;
+    }
+
+    .subject-table caption {
+        font-size: 1rem;
+        padding: 12px 8px;
+    }
+
+    .subject-table td,
+    .subject-table th,
+    .schedule-table td,
+    .schedule-table th {
+        padding: 10px 4px !important;
+        font-size: 0.75rem !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        white-space: normal !important;
+    }
+
+    .subject-table th:first-child,
+    .subject-table td:first-child {
+        width: 40% !important;
+    }
+
+    .subject-table th:nth-child(2),
+    .subject-table td:nth-child(2) {
+        width: 30% !important;
+    }
+
+    .subject-table th:last-child,
+    .subject-table td:last-child {
+        width: 30% !important;
+        text-align: center;
+    }
+
+    .days-left-value {
+        padding: 5px 6px;
+        font-size: 0.7rem;
+        min-width: 50px;
+        white-space: nowrap;
+    }
+
+    .exam-name {
+        font-size: 14px;
+    }
+
+    .exam-date {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-btn {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .subject-table,
+    .schedule-table {
+        font-size: 0.7rem !important;
+    }
+
+    .subject-table caption {
+        font-size: 0.9rem;
+        padding: 10px 6px;
+    }
+
+    .subject-table td,
+    .subject-table th,
+    .schedule-table td,
+    .schedule-table th {
+        padding: 8px 3px !important;
+        font-size: 0.7rem !important;
+    }
+
+    .days-left-value {
+        padding: 4px 5px;
+        font-size: 0.65rem;
+        min-width: 45px;
+    }
+
+    .exam-name {
+        font-size: 13px;
+    }
+
+    .exam-date {
+        font-size: 12px;
+    }
+}
+
+/* Keep all your other styles below this line */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+    padding: 0 10px;
+    width: 100%;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-family: Poppins, sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.save-message {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 25px;
+    box-shadow: 0 4px 10px var(--shadow-color);
+    opacity: 0;
+    transition: transform .3s, opacity .3s;
+    z-index: 1000;
+}
+
+.save-message.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.save-message.error {
+    background-color: var(--urgent-color);
+}
+
+footer {
+    margin-top: 2rem;
+    padding: 1rem 0;
+    text-align: center;
+    font-size: .9rem;
+    color: #777;
+}
+
+.hidden {
+    display: none;
+}
